@@ -1,0 +1,200 @@
+/* =========================================================
+   Subtle Editorial Animations — STAY
+   ========================================================= */
+
+@keyframes stayFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes staySlowDrift {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Gentle hero entrance */
+.hero-search .hero-title,
+.hero-search .hero-sub,
+.hero-search .search-bar {
+  animation: stayFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-search .hero-sub {
+  animation-delay: 0.08s;
+}
+
+.hero-search .search-bar {
+  animation-delay: 0.16s;
+}
+
+/* Very subtle ambient motion on the hero background */
+.hero-search::after {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 75% 25%,
+    rgba(255, 255, 255, 0.08),
+    transparent 55%
+  );
+  animation: staySlowDrift 14s ease-in-out infinite;
+}
+
+/* Smooth card & media micro-interactions */
+.listing-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.listing-card:hover {
+  transform: translateY(-3px);
+}
+
+.card-media img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.listing-card:hover .card-media img {
+  transform: scale(1.045);
+}
+
+.wish-btn {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, background-color 0.2s ease;
+}
+
+.wish-btn:active {
+  transform: scale(0.9);
+}
+
+.cat-pill {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cat-pill:active {
+  transform: scale(0.97);
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-search .hero-title,
+  .hero-search .hero-sub,
+  .hero-search .search-bar,
+  .hero-search::after {
+    animation: none !important;
+  }
+
+  .listing-card,
+  .card-media img,
+  .wish-btn,
+  .cat-pill {
+    transition: none !important;
+  }
+}
+
+/* Scroll reveal for listing cards */
+.listing-card.reveal-init {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.listing-card.reveal-init.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.listing-card.reveal-init.is-visible:hover {
+  transform: translateY(-3px);
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listing-card.reveal-init {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================================
+   Subtle Header Animations — STAY
+   ========================================================= */
+
+@keyframes headerSettle {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-header .brand,
+.site-header .nav-links a {
+  animation: headerSettle 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.site-header .nav-links a:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.site-header .nav-links a:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+/* Subtle SVG icon motion on brand hover */
+.site-header .brand svg {
+  flex: 0 0 auto;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header .brand:hover svg {
+  transform: translateY(-1.5px) scale(1.04);
+}
+
+/* Subtle pill pop when saved count updates */
+.site-header .badge-count {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.site-header a:hover .badge-count {
+  transform: scale(1.08);
+}
+
+/* Slightly crisper glass surface after scrolling */
+.site-header.is-scrolled {
+  background: rgba(250, 248, 245, 0.96);
+  box-shadow: 0 6px 24px rgba(48, 39, 31, 0.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header .brand,
+  .site-header .nav-links a {
+    animation: none !important;
+  }
+
+  .site-header .brand svg,
+  .site-header .badge-count,
+  .site-header.is-scrolled {
+    transition: none !important;
+  }
+}

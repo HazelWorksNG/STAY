@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STAY — Curated Short-Lets & Boutique Rentals</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="36px" width="36px" fill="#000000"><path d="M12,13.33ZM6,21q-1.25,0-2.13-0.88T3,18V12q0-0.6 0.23-1.15T3.88,9.88l6-6q0.43-0.45 0.99-0.66T12,3t1.13,0.21t1,0.66l6,6q0.43,0.42 0.65,0.97T21,12v6q0,1.25-0.88,2.13T18,21H6Zm0-2H18q0.43,0 0.71-0.29Q19,18.43 19,18V12q0-0.2-0.07-0.38T18.7,11.3L14.88,7.45L13.4,8.9L17,12.5V17H7V12.5l6.45-6.45L12.7,5.3q-0.2-0.2-0.39-0.25T12,5T11.69,5.05T11.3,5.3l-6,6q-0.15,0.15-0.23,0.33T5,12v6q0,0.43 0.29,0.71T6,19Zm3-4h6V13.33l-3-3l-3,3V15Z"/></svg>
+         STAY</a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Explore</a>
+        <a href="host.html">Host Your Space</a>
+        <a href="trips.html">Trips & Saved <span class="badge-count" data-wishlist-count>0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-search">
+      <h1 class="hero-title">Find stays that feel like home, anywhere.</h1>
+      <p class="hero-sub">Verified apartments, coastal villas, and work-ready short-lets with instant booking calculation.</p>
+
+      <div class="search-bar">
+        <div class="search-field">
+          <label for="searchLocation">Where</label>
+          <input type="text" id="searchLocation" placeholder="Search Enugu, Lagos, Abuja...">
+        </div>
+        <div class="search-field">
+          <label for="searchDate">Check-in</label>
+          <input type="date" id="searchDate">
+        </div>
+        <div class="search-field">
+          <label for="searchGuests">Who</label>
+          <select id="searchGuests">
+            <option value="1">1+ Guest</option>
+            <option value="2">2+ Guests</option>
+            <option value="4">4+ Guests</option>
+            <option value="6">6+ Guests</option>
+          </select>
+        </div>
+        <button type="button" class="btn-primary" id="searchBtn">Search</button>
+      </div>
+    </section>
+
+    <div class="categories-row" role="group" aria-label="Property categories">
+      <button type="button" class="cat-pill active" data-category="all">All Stays</button>
+      <button type="button" class="cat-pill" data-category="apartments">Apartments</button>
+      <button type="button" class="cat-pill" data-category="villas">Villas</button>
+      <button type="button" class="cat-pill" data-category="beachfront">Beachfront</button>
+      <button type="button" class="cat-pill" data-category="work-friendly">Work-Friendly</button>
+      <button type="button" class="cat-pill" data-category="luxe">Luxe</button>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <h2 style="font-size:1.15rem;">Featured Stays</h2>
+      <span id="resultsCount" style="color:var(--muted);font-size:0.9rem;"></span>
+    </div>
+
+    <section class="listings-grid" id="listingsGrid"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 HAZEL. All rights reserved.</span>
+      <span>Built for boutique hosts & vacation rental brands.</span>
+    </div>
+  </footer>
+
+  <script src="js/listing-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/animation.js"></script>
+</body>
+</html>
